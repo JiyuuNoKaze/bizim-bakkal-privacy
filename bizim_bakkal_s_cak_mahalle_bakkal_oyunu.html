@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bizim Bakkal — Sıcak Mahalle Bakkalı Oyunu</title>
+  <meta name="description" content="Kendi mahalle bakkalını kur, rafları doldur, Tekir Kedi'yi sev, şarküterini büyüt ve 2. Mahalle'ye yüksel. Bizim Bakkal yakında Google Play'de!" />
+  <style>
+    :root {
+      --primary: #2e644c;
+      --primary-dark: #1f4736;
+      --primary-light: #3e8062;
+      --bg: #fdfaf2;
+      --surface: #ffffff;
+      --surface-warm: #f7f0df;
+      --text: #2c241e;
+      --muted: #64584e;
+      --border: #e6dcc8;
+      --accent: #e9c46a;
+      --terracotta: #c86d51;
+      --shadow-sm: 0 4px 14px rgba(44, 36, 30, 0.06);
+      --shadow-md: 0 12px 32px rgba(31, 71, 54, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* NAV */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(253, 250, 242, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.2px;
+    }
+
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(31, 71, 54, 0.2);
+      object-fit: cover;
+      background: var(--primary);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    nav a:hover {
+      background: var(--surface-warm);
+      color: var(--primary-dark);
+    }
+
+    nav a.nav-cta {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    nav a.nav-cta:hover {
+      background: var(--primary-dark);
+      color: #fff;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+      color: #ffffff;
+      border-bottom: 5px solid var(--accent);
+      padding: 2.75rem 1.25rem 3.25rem;
+    }
+
+    .hero-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 2.25rem;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: rgba(233, 196, 106, 0.18);
+      border: 1px solid rgba(233, 196, 106, 0.5);
+      color: #fbe6a4;
+      font-size: 0.84rem;
+      font-weight: 700;
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.85rem;
+      font-size: clamp(2rem, 4.2vw, 3rem);
+      line-height: 1.15;
+      letter-spacing: -0.5px;
+    }
+
+    .hero p {
+      margin: 0 0 1.5rem;
+      font-size: 1.06rem;
+      color: rgba(255, 255, 255, 0.9);
+      max-width: 500px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.82rem 1.35rem;
+      border-radius: 12px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #2c241e;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-gold:hover {
+      background: #f0cf7b;
+      transform: translateY(-1px);
+    }
+
+    .btn-outline-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-outline-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .hero-cover {
+      border-radius: 18px;
+      overflow: hidden;
+      border: 3px solid rgba(233, 196, 106, 0.55);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.3);
+      background: var(--primary-dark);
+    }
+
+    .hero-cover img {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 1024 / 500;
+      object-fit: cover;
+    }
+
+    /* SECTIONS */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 640px;
+      margin: 0 auto 2.25rem;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 0.35rem;
+    }
+
+    .section-head h2 {
+      margin: 0 0 0.55rem;
+      font-size: clamp(1.55rem, 3vw, 2.1rem);
+      color: var(--primary-dark);
+      line-height: 1.25;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* FEATURES GRID */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.35rem;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .feature-card h3 {
+      margin: 0 0 0.4rem;
+      font-size: 1.08rem;
+      color: var(--primary-dark);
+    }
+
+    .feature-card p {
+      margin: 0;
+      font-size: 0.93rem;
+      color: var(--muted);
+    }
+
+    /* NEIGHBORHOODS BAND */
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.25rem;
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.6rem;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .tier-card.tier-2 {
+      background: linear-gradient(155deg, #fffaf0 0%, #ffffff 100%);
+      border-color: #d9be7a;
+    }
+
+    .tier-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      background: var(--surface-warm);
+      color: var(--primary-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .tier-card.tier-2 .tier-tag {
+      background: rgba(233, 196, 106, 0.35);
+      color: #6b4c0b;
+    }
+
+    .tier-card h3 {
+      margin: 0 0 0.6rem;
+      font-size: 1.3rem;
+      color: var(--primary-dark);
+    }
+
+    .tier-card ul {
+      margin: 0.5rem 0 0;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .tier-card li {
+      margin-bottom: 0.45rem;
+    }
+
+    /* SCREENSHOTS */
+    .shots-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1rem;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.55rem;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .shot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .shot-card img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 9 / 19;
+      object-fit: cover;
+      border-radius: 11px;
+      background: var(--primary);
+    }
+
+    .shot-caption {
+      margin-top: 0.55rem;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    /* INFO STRIP */
+    .info-strip {
+      background: var(--surface-warm);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+
+    .info-strip h3 {
+      margin: 0 0 0.3rem;
+      color: var(--primary-dark);
+      font-size: 1.25rem;
+    }
+
+    .info-strip p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 560px;
+      font-size: 0.95rem;
+    }
+
+    .btn-green {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-green:hover {
+      background: var(--primary-dark);
+    }
+
+    /* FOOTER */
+    footer {
+      margin-top: 2rem;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 2rem 1.25rem;
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1.25rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-links a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-links a:hover {
+      text-decoration: underline;
+    }
+
+    /* MODAL LIGHTBOX */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 26, 22, 0.86);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-content {
+      max-width: 420px;
+      max-height: 92vh;
+      position: relative;
+      text-align: center;
+    }
+
+    .modal-content img {
+      max-width: 100%;
+      max-height: 82vh;
+      border-radius: 16px;
+      display: block;
+      margin: 0 auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    .modal-caption {
+      color: #fdfaf2;
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-top: 0.75rem;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: -12px;
+      right: -12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background: #fff;
+      color: var(--text);
+      font-size: 1.15rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 980px) {
+      .shots-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+
+      .hero p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions {
+        justify-content: center;
+      }
+
+      .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .tier-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .shots-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .nav-inner {
+        justify-content: center;
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="nav-inner">
+      <a class="brand" href="#top">
+        <img src="icon.png" alt="Bizim Bakkal İkonu" />
+        <span>Bizim Bakkal</span>
+      </a>
+      <nav aria-label="Ana Menü">
+        <a href="#ozellikler">Özellikler</a>
+        <a href="#mahalleler">Mahalleler</a>
+        <a href="#ekran-goruntuleri">Ekran Görüntüleri</a>
+        <a href="privacy.html">Gizlilik Politikası</a>
+        <a class="nav-cta" href="#iletisim">İletişim</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">Yakında Google Play'de</div>
+        <h1>Sıcak Bir Mahalle Bakkalı Hikayesi</h1>
+        <p>
+          Raflarını doldur, yazar kasadan ilk satışını yap, uyuyan Tekir Kedi'yi sev ve küçük bakkalını
+          şarküterili bir <strong>2. Mahalle</strong> köşe dükkanına büyüt.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#ekran-goruntuleri">Ekran Görüntüleri</a>
+          <a class="btn btn-outline-light" href="privacy.html">Gizlilik &amp; Veri Silme</a>
+        </div>
+      </div>
+
+      <div class="hero-cover">
+        <img src="magaza.png" alt="Bizim Bakkal Kapak Görseli" />
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="ozellikler">
+      <div class="section-head">
+        <span class="section-kicker">Neler Var?</span>
+        <h2>Tanıdık Esnaf Tadı, Doyurucu İlerleme</h2>
+        <p>Sadece tıklama değil; vergisinden veresiyesine, çalışanlarından mahalle şenliğine kadar yaşayan bir dükkan.</p>
+      </div>
+
+      <div class="features-grid">
+        <article class="feature-card">
+          <div class="feature-icon">🛒</div>
+          <h3>20 Ürünlük Raflar</h3>
+          <p>Atıştırmalık, kahvaltılık, temel mutfak ve ev ihtiyaçları kategorilerinde raflarını 150. seviyeye kadar büyüt.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🐈</div>
+          <h3>Uğurlu Tekir Kedi</h3>
+          <p>Dükkanın maskotu Tekir Kedi'ye dokun, kısa süreli 2x gelir bonusuyla kasayı şenlendir.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🧑‍🍳</div>
+          <h3>Çalışanlar &amp; Gece Bekçisi</h3>
+          <p>Çırak, kalfa, kurye, muhasebeci, mali müşavir ve gece bekçisiyle dükkanını otomatiğe bağla.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">📒</div>
+          <h3>Veresiye, Maliye &amp; Stopaj</h3>
+          <p>Veresiye defterini topla, KDV ve kira stopajını yönet, sürpriz Maliye Müfettişi denetimlerinden yüzünün akıyla çık.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🎡</div>
+          <h3>Şans Köşesi &amp; Şenlikler</h3>
+          <p>Esnaf Çarkı, Kazı-Kazan, Şanslı Kasa ve 48 saatlik Mahalle Şenliği görevleriyle ekstra ödüller topla.</p>
+        </article>
+
+        <article class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>18 Dil &amp; Güvenli Kayıt</h3>
+          <p>Türkçe başta olmak üzere 18 dil desteği, yerel şifreli kayıt ve tamamen isteğe bağlı Google ile Giriş.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="mahalleler">
+      <div class="section-head">
+        <span class="section-kicker">Büyüme Yolculuğu</span>
+        <h2>Küçük Bakkaldan 2. Mahalle'ye</h2>
+        <p>Tüm raflarını tamamladığında dükkanın sadece sayıları değil, görünümü ve oynanışı da büyür.</p>
+      </div>
+
+      <div class="tier-grid">
+        <div class="tier-card">
+          <span class="tier-tag">1. Mahalle</span>
+          <h3>Klasik Mahalle Bakkalı</h3>
+          <ul>
+            <li>Sıcak ahşap raflar, klasik yazar kasa ve uyuyan Tekir Kedi</li>
+            <li>Günlük görevler, Mahalle Muhtarı ve Mahalle Şenliği</li>
+            <li>İsteğe bağlı ödüllü reklamlar — zorunlu tam ekran reklam yok</li>
+            <li>Çevrimdışı kazanç ve dengeli 30 dakikalık vergi döngüsü</li>
+          </ul>
+        </div>
+
+        <div class="tier-card tier-2">
+          <span class="tier-tag">2. Mahalle — Yeni Deneyim</span>
+          <h3>Şarküterili Köşe Market</h3>
+          <ul>
+            <li>Camlı ahşap şarküteri dolabı, pirinç antika kasa ve hasır sepetli kedi</li>
+            <li><strong>Şarküteri Siparişleri</strong> ve özel çalışan: <strong>Şarküteri Ustası</strong></li>
+            <li><strong>Hal Pazarı Toptancısı</strong> ile süreli pazarlık fırsatları</li>
+            <li>2. Mahalle'ye özel <strong>Pazar Kahvaltısı</strong> etkinlik teması</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="ekran-goruntuleri">
+      <div class="section-head">
+        <span class="section-kicker">Oyun İçi</span>
+        <h2>Ekran Görüntüleri</h2>
+        <p>Büyütmek için herhangi bir görsele dokun.</p>
+      </div>
+
+      <div class="shots-grid">
+        <div class="shot-card" data-src="mh1.jpg" data-caption="1. Mahalle — Klasik Mahalle Bakkalı">
+          <img src="mh1.jpg" alt="1. Mahalle ekran görüntüsü" />
+          <div class="shot-caption">1. Mahalle</div>
+        </div>
+
+        <div class="shot-card" data-src="mh2.jpeg" data-caption="2. Mahalle — Şarküteri &amp; Pirinç Kasa">
+          <img src="mh2.jpeg" alt="2. Mahalle ekran görüntüsü" />
+          <div class="shot-caption">2. Mahalle</div>
+        </div>
+
+        <div class="shot-card" data-src="sc3.jpeg" data-caption="Çalışanlar — Çırak, Kalfa ve Kurye">
+          <img src="sc3.jpeg" alt="Çalışanlar ekran görüntüsü" />
+          <div class="shot-caption">Çalışanlar</div>
+        </div>
+
+        <div class="shot-card" data-src="sc2.jpeg" data-caption="Şans Köşesi — Esnaf Çarkı">
+          <img src="sc2.jpeg" alt="Şans Köşesi ekran görüntüsü" />
+          <div class="shot-caption">Şans Köşesi</div>
+        </div>
+
+        <div class="shot-card" data-src="sc1.jpeg" data-caption="7 Günlük Ödül Takvimi">
+          <img src="sc1.jpeg" alt="7 Günlük Ödül Takvimi ekran görüntüsü" />
+          <div class="shot-caption">Ödül Takvimi</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="iletisim">
+      <div class="info-strip">
+        <div>
+          <h3>Gizlilik, Destek ve İletişim</h3>
+          <p>
+            Bizim Bakkal kullanıcı verilerini harici bir geliştirici sunucusunda saklamaz.
+            Detaylar ve veri silme adımları için gizlilik sayfamıza göz atabilir veya bize yazabilirsiniz.
+          </p>
+        </div>
+        <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
+          <a class="btn btn-green" href="privacy.html">Gizlilik Politikası</a>
+          <a class="btn btn-gold" href="mailto:r.ozgur.dundar@gmail.com">r.ozgur.dundar@gmail.com</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-links">
+      <a href="#top">Yukarı Çık</a>
+      <a href="privacy.html">Gizlilik Politikası</a>
+      <a href="privacy.html#veri-silme">Hesap &amp; Veri Silme</a>
+      <a href="mailto:r.ozgur.dundar@gmail.com">İletişim</a>
+    </div>
+    <div>&copy; 2026 Bizim Bakkal. Tüm hakları saklıdır.</div>
+  </footer>
+
+  <div class="modal-backdrop" id="lightbox" onclick="closeLightbox(event)">
+    <div class="modal-content">
+      <button class="modal-close" type="button" aria-label="Kapat" onclick="closeLightbox()">×</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="modal-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll('.shot-card').forEach(function (card) {
+      card.addEventListener('click', function () {
+        const img = document.getElementById('lightboxImg');
+        const cap = document.getElementById('lightboxCaption');
+        img.src = card.getAttribute('data-src');
+        img.alt = card.getAttribute('data-caption') || '';
+        cap.textContent = card.getAttribute('data-caption') || '';
+        document.getElementById('lightbox').classList.add('open');
+      });
+    });
+
+    function closeLightbox(e) {
+      if (!e || e.target.id === 'lightbox' || e.target.classList.contains('modal-close')) {
+        document.getElementById('lightbox').classList.remove('open');
+      }
+    }
+  </script>
+</body>
+
+</html>
