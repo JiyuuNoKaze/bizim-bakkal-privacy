@@ -81,6 +81,16 @@
       background: #efe6d0;
     }
 
+    nav a.home-link {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary-dark);
+    }
+
+    nav a.home-link:hover {
+      background: var(--primary-dark);
+    }
+
     main {
       max-width: 820px;
       margin: 1.5rem auto 3rem;
@@ -187,6 +197,7 @@
   </header>
 
   <nav aria-label="Bölümler">
+    <a href="index.html" class="home-link">&larr; Ana Sayfa</a>
     <a href="#gizlilik-politikasi">Gizlilik Politikası (TR)</a>
     <a href="#veri-silme">Veri ve Hesap Silme (TR)</a>
     <a href="#iletisim">İletişim</a>
@@ -361,7 +372,7 @@
   </main>
 
   <footer>
-    &copy; 2026 Bizim Bakkal. Tüm hakları saklıdır.
+    <a href="index.html">Ana Sayfa</a> &nbsp;&bull;&nbsp; &copy; 2026 Bizim Bakkal. Tüm hakları saklıdır.
   </footer>
 </body>
 
