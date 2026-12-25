@@ -5,7 +5,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Bizim Bakkal — Sıcak Mahalle Bakkalı Oyunu</title>
-  <meta name="description" content="Kendi mahalle bakkalını kur, rafları doldur, Tekir Kedi'yi sev, şarküterini büyüt ve 2. Mahalle'ye yüksel. Bizim Bakkal yakında Google Play'de!" />
+  <meta name="description" content="Kendi mahalle bakkalını kur, rafları doldur, Tekir Kedi'yi sev, çağlar boyunca esnaflık yap ve dükkanını büyüt. Bizim Bakkal yakında Google Play'de!" />
   <style>
     :root {
       --primary: #2e644c;
@@ -358,18 +358,18 @@
       margin-bottom: 0.45rem;
     }
 
-    /* SCREENSHOTS */
+    /* SCREENSHOTS (6 cards -> 3x2 grid) */
     .shots-grid {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 1rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
     }
 
     .shot-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 0.55rem;
+      padding: 0.6rem;
       box-shadow: var(--shadow-sm);
       text-align: center;
       cursor: pointer;
@@ -391,8 +391,8 @@
     }
 
     .shot-caption {
-      margin-top: 0.55rem;
-      font-size: 0.84rem;
+      margin-top: 0.6rem;
+      font-size: 0.88rem;
       font-weight: 700;
       color: var(--primary-dark);
     }
@@ -516,12 +516,6 @@
       box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
     }
 
-    @media (max-width: 980px) {
-      .shots-grid {
-        grid-template-columns: repeat(3, 1fr);
-      }
-    }
-
     @media (max-width: 860px) {
       .hero-inner {
         grid-template-columns: 1fr;
@@ -544,15 +538,15 @@
       .tier-grid {
         grid-template-columns: 1fr;
       }
+
+      .shots-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
     @media (max-width: 560px) {
       .features-grid {
         grid-template-columns: 1fr;
-      }
-
-      .shots-grid {
-        grid-template-columns: repeat(2, 1fr);
       }
 
       .nav-inner {
@@ -586,8 +580,8 @@
         <div class="hero-badge">Yakında Google Play'de</div>
         <h1>Sıcak Bir Mahalle Bakkalı Hikayesi</h1>
         <p>
-          Raflarını doldur, yazar kasadan ilk satışını yap, uyuyan Tekir Kedi'yi sev ve küçük bakkalını
-          şarküterili bir <strong>2. Mahalle</strong> köşe dükkanına büyüt.
+          Raflarını doldur, teraziden ilk satışını yap, uyuyan Tekir Kedi'yi sev ve küçük dükkanını
+          <strong>çağlar boyunca</strong> büyüt.
         </p>
         <div class="hero-actions">
           <a class="btn btn-gold" href="#ekran-goruntuleri">Ekran Görüntüleri</a>
@@ -612,8 +606,8 @@
       <div class="features-grid">
         <article class="feature-card">
           <div class="feature-icon">🛒</div>
-          <h3>20 Ürünlük Raflar</h3>
-          <p>Atıştırmalık, kahvaltılık, temel mutfak ve ev ihtiyaçları kategorilerinde raflarını 150. seviyeye kadar büyüt.</p>
+          <h3>20+ Ürünlük Raflar</h3>
+          <p>Atıştırmalık, kahvaltılık, çay-kahve, fırın ve temel mutfak raflarını yükselterek dükkanını büyüt.</p>
         </article>
 
         <article class="feature-card">
@@ -624,20 +618,20 @@
 
         <article class="feature-card">
           <div class="feature-icon">🧑‍🍳</div>
-          <h3>Çalışanlar &amp; Gece Bekçisi</h3>
-          <p>Çırak, kalfa, kurye, muhasebeci, mali müşavir ve gece bekçisiyle dükkanını otomatiğe bağla.</p>
+          <h3>Çalışanlar &amp; Ustalar</h3>
+          <p>Çırak, kalfa, kurye, şarküteri ustası, çaycı ve usta fırıncı ile dükkanını otomatiğe bağla.</p>
         </article>
 
         <article class="feature-card">
           <div class="feature-icon">📒</div>
           <h3>Veresiye, Maliye &amp; Stopaj</h3>
-          <p>Veresiye defterini topla, KDV ve kira stopajını yönet, sürpriz Maliye Müfettişi denetimlerinden yüzünün akıyla çık.</p>
+          <p>Veresiye defterini topla, KDV ve kira stopajını yönet, sürpriz denetimlerden yüzünün akıyla çık.</p>
         </article>
 
         <article class="feature-card">
           <div class="feature-icon">🎡</div>
-          <h3>Şans Köşesi &amp; Şenlikler</h3>
-          <p>Esnaf Çarkı, Kazı-Kazan, Şanslı Kasa ve 48 saatlik Mahalle Şenliği görevleriyle ekstra ödüller topla.</p>
+          <h3>Şans Köşesi &amp; Festivaller</h3>
+          <p>Esnaf Çarkı, Kazı-Kazan, Mesai Sayacı ve 48 saatlik Çarşı Festivali görevleriyle ekstra ödüller topla.</p>
         </article>
 
         <article class="feature-card">
@@ -651,30 +645,30 @@
     <section id="mahalleler">
       <div class="section-head">
         <span class="section-kicker">Büyüme Yolculuğu</span>
-        <h2>Küçük Bakkaldan 2. Mahalle'ye</h2>
-        <p>Tüm raflarını tamamladığında dükkanın sadece sayıları değil, görünümü ve oynanışı da büyür.</p>
+        <h2>1200'lerden Günümüze Esnaf Hikayesi</h2>
+        <p>Her mahallede sadece sayılar değil; mimari, kasa, terazi, tekir kedinin yatağı ve şenlikler de çağ atlar.</p>
       </div>
 
       <div class="tier-grid">
         <div class="tier-card">
-          <span class="tier-tag">1. Mahalle</span>
-          <h3>Klasik Mahalle Bakkalı</h3>
+          <span class="tier-tag">1. Mahalle — 1200'ler</span>
+          <h3>Ahilik &amp; Oba Bakkalı</h3>
           <ul>
-            <li>Sıcak ahşap raflar, klasik yazar kasa ve uyuyan Tekir Kedi</li>
-            <li>Günlük görevler, Mahalle Muhtarı ve Mahalle Şenliği</li>
+            <li>Kandil ışığı, taş duvar, pirinç terazi ve kilim yastıklı Tekir Kedi</li>
+            <li>Günlük ödül takvimi, Mesai Sayacı ve Mahalle Şenliği</li>
             <li>İsteğe bağlı ödüllü reklamlar — zorunlu tam ekran reklam yok</li>
             <li>Çevrimdışı kazanç ve dengeli 30 dakikalık vergi döngüsü</li>
           </ul>
         </div>
 
         <div class="tier-card tier-2">
-          <span class="tier-tag">2. Mahalle — Yeni Deneyim</span>
-          <h3>Şarküterili Köşe Market</h3>
+          <span class="tier-tag">2–4. Mahalle — Çarşıdan Fırına</span>
+          <h3>Osmanlı, Tanzimat &amp; Cumhuriyet</h3>
           <ul>
-            <li>Camlı ahşap şarküteri dolabı, pirinç antika kasa ve hasır sepetli kedi</li>
-            <li><strong>Şarküteri Siparişleri</strong> ve özel çalışan: <strong>Şarküteri Ustası</strong></li>
+            <li><strong>2. Mahalle:</strong> Arasta dükkânı, şarküteri dolabı ve Şarküteri Ustası</li>
+            <li><strong>3. Mahalle:</strong> Fesli esnaf, bakır <strong>Semaver İkramı</strong>, Çaycı ve <strong>Çarşı Festivali</strong></li>
+            <li><strong>4. Mahalle:</strong> Erken Cumhuriyet fırını, Usta Fırıncı ve antika kollu kasa</li>
             <li><strong>Hal Pazarı Toptancısı</strong> ile süreli pazarlık fırsatları</li>
-            <li>2. Mahalle'ye özel <strong>Pazar Kahvaltısı</strong> etkinlik teması</li>
           </ul>
         </div>
       </div>
@@ -688,28 +682,33 @@
       </div>
 
       <div class="shots-grid">
-        <div class="shot-card" data-src="mh1.jpg" data-caption="1. Mahalle — Klasik Mahalle Bakkalı">
-          <img src="mh1.jpg" alt="1. Mahalle ekran görüntüsü" />
+        <div class="shot-card" data-src="mh1.jpeg" data-caption="1. Mahalle — Ahilik &amp; Oba Bakkalı">
+          <img src="mh1.jpeg" alt="1. Mahalle ekran görüntüsü" />
           <div class="shot-caption">1. Mahalle</div>
         </div>
 
-        <div class="shot-card" data-src="mh2.jpeg" data-caption="2. Mahalle — Şarküteri &amp; Pirinç Kasa">
-          <img src="mh2.jpeg" alt="2. Mahalle ekran görüntüsü" />
-          <div class="shot-caption">2. Mahalle</div>
+        <div class="shot-card" data-src="mh3.jpeg" data-caption="3. Mahalle — Tanzimat &amp; Semaver Köşesi">
+          <img src="mh3.jpeg" alt="3. Mahalle ekran görüntüsü" />
+          <div class="shot-caption">3. Mahalle</div>
         </div>
 
-        <div class="shot-card" data-src="sc3.jpeg" data-caption="Çalışanlar — Çırak, Kalfa ve Kurye">
-          <img src="sc3.jpeg" alt="Çalışanlar ekran görüntüsü" />
+        <div class="shot-card" data-src="calisanlar.jpeg" data-caption="Çalışanlar — Kurye, Şarküteri Ustası ve Çaycı">
+          <img src="calisanlar.jpeg" alt="Çalışanlar ekran görüntüsü" />
           <div class="shot-caption">Çalışanlar</div>
         </div>
 
-        <div class="shot-card" data-src="sc2.jpeg" data-caption="Şans Köşesi — Esnaf Çarkı">
-          <img src="sc2.jpeg" alt="Şans Köşesi ekran görüntüsü" />
-          <div class="shot-caption">Şans Köşesi</div>
+        <div class="shot-card" data-src="festival.jpeg" data-caption="Çarşı Festivali — 48 Saatlik Özel Etkinlik">
+          <img src="festival.jpeg" alt="Çarşı Festivali ekran görüntüsü" />
+          <div class="shot-caption">Çarşı Festivali</div>
         </div>
 
-        <div class="shot-card" data-src="sc1.jpeg" data-caption="7 Günlük Ödül Takvimi">
-          <img src="sc1.jpeg" alt="7 Günlük Ödül Takvimi ekran görüntüsü" />
+        <div class="shot-card" data-src="mesai.jpeg" data-caption="Mesai Sayacı — Oturum Kademe Ödülleri">
+          <img src="mesai.jpeg" alt="Mesai Sayacı ekran görüntüsü" />
+          <div class="shot-caption">Mesai Sayacı</div>
+        </div>
+
+        <div class="shot-card" data-src="odul.jpeg" data-caption="7 Günlük Ödül Takvimi">
+          <img src="odul.jpeg" alt="7 Günlük Ödül Takvimi ekran görüntüsü" />
           <div class="shot-caption">Ödül Takvimi</div>
         </div>
       </div>
